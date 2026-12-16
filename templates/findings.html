@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero compact-hero">
+    <p class="eyebrow">Evidence from the completed analysis</p>
+    <h1>{{ page_title }}</h1>
+</section>
+
+<section class="finding-list" aria-label="Key findings">
+    {% for finding in summary.findings %}
+    <article class="finding-card">
+        <h2>Finding {{ loop.index }}</h2>
+        <p>{{ finding }}</p>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

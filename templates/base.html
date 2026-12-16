@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">Healthcare Insights</a>
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('home') }}">Dashboard</a>
+            <a href="{{ url_for('findings') }}">Findings</a>
+            <a href="{{ url_for('api_summary') }}">Summary API</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
