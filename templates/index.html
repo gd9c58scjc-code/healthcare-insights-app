@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% set labels = {
+    "age": "Age",
+    "bmi": "BMI",
+    "children": "Children",
+    "charges": "Insurance charges"
+} %}
+{% set units = {"age": " yrs", "bmi": "", "children": "", "charges": ""} %}
+{% set correlation_labels = {
+    "age_and_charges": "Age and charges",
+    "bmi_and_charges": "BMI and charges",
+    "region_and_charges": "Region and charges",
+    "sex_and_charges": "Sex and charges"
+} %}
+
+{% macro fmt(name, value) -%}
+    {%- if name == "charges" -%}${{ "{:,.2f}".format(value) }}
+    {%- else -%}{{ "{:,.2f}".format(value) }}{{ units[name] }}{%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Foundations of Python · Labs 1–6</p>
+    <h1>{{ page_title }}</h1>
+    <p class="lead">
+        An analysis of <strong>{{ "{:,}".format(summary.record_count) }}</strong> insurance records
+        across {{ summary.columns | length }} columns:
+        {{ summary.columns | join(", ") }}.
+    </p>
+</section>
+
+<section aria-labelledby="metrics-heading">
+    <h2 id="metrics-heading">Descriptive Statistics</h2>
+    <div class="metric-grid">
+        {% for name, stats in summary.descriptive_statistics.items() %}
+        <article class="metric-card">
+            <h3>{{ labels.get(name, name) }}</h3>
+            <p class="metric-value">{{ fmt(name, stats.mean) }}</p>
+            <p class="metric-label">average</p>
+            <dl class="metric-details">
+                <div><dt>Median</dt><dd>{{ fmt(name, stats.median) }}</dd></div>
+                <div><dt>Std. deviation</dt><dd>{{ fmt(name, stats.standard_deviation) }}</dd></div>
+                <div><dt>Minimum</dt><dd>{{ fmt(name, stats.minimum) }}</dd></div>
+                <div><dt>Maximum</dt><dd>{{ fmt(name, stats.maximum) }}</dd></div>
+            </dl>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section aria-labelledby="charts-heading">
+    <h2 id="charts-heading">Visualizations</h2>
+    <div class="chart-grid">
+        {% for chart in summary.charts %}
+        <figure class="chart-card">
+            <img src="{{ url_for('static', filename='generated/' ~ chart.filename) }}"
+                 alt="Bar chart: {{ chart.title }}">
+            <figcaption>{{ chart.title }}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+</section>
+
+<section aria-labelledby="correlations-heading" class="correlations">
+    <h2 id="correlations-heading">Correlations</h2>
+    <p>Pearson correlation of each variable with premium insurance charges (−1 to 1).</p>
+    <div class="table-wrap">
+        <table class="correlation-table">
+            <thead>
+                <tr>
+                    <th scope="col">Variables</th>
+                    <th scope="col">Correlation</th>
+                    <th scope="col">Strength</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, value in summary.correlations.items() %}
+                {% set size = value | abs %}
+                {% set direction = "positive" if value > 0 else "negative" %}
+                <tr>
+                    <th scope="row">{{ correlation_labels.get(key, key) }}</th>
+                    <td>{{ "%.4f" | format(value) }}</td>
+                    <td>
+                        {%- if size < 0.1 %}Negligible
+                        {%- elif size < 0.3 %}Weak {{ direction }}
+                        {%- elif size < 0.5 %}Moderate {{ direction }}
+                        {%- else %}Strong {{ direction }}{% endif -%}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="note">Correlation shows how two values move together; it does not prove that one causes the other.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{
+  "project_title": "Healthcare Insurance Insights",
+  "record_count": 1338,
+  "columns": [
+    "age",
+    "sex",
+    "bmi",
+    "children",
+    "smoker",
+    "region",
+    "charges"
+  ],
+  "descriptive_statistics": {
+    "age": {
+      "mean": 39.21,
+      "standard_deviation": 14.05,
+      "minimum": 18.0,
+      "maximum": 64.0,
+      "median": 39.0
+    },
+    "bmi": {
+      "mean": 30.66,
+      "standard_deviation": 6.1,
+      "minimum": 15.96,
+      "maximum": 53.13,
+      "median": 30.4
+    },
+    "children": {
+      "mean": 1.09,
+      "standard_deviation": 1.21,
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "median": 1.0
+    },
+    "charges": {
+      "mean": 13270.42,
+      "standard_deviation": 12110.01,
+      "minimum": 1121.87,
+      "maximum": 63770.43,
+      "median": 9382.03
+    }
+  },
+  "correlations": {
+    "age_and_charges": 0.299,
+    "bmi_and_charges": 0.1983,
+    "region_and_charges": -0.0062,
+    "sex_and_charges": 0.0573
+  },
+  "findings": [
+    "Age has the strongest relationship with premium charges of the four variables tested (correlation 0.30). Average charges rise from $9,744 for people aged 18 to 35 to $18,085 for people 50 and up, although age alone explains only part of the variation.",
+    "BMI has a weak positive relationship with charges (correlation 0.20). People with a BMI of 30 to 40 average $15,370, compared with $10,844 for a BMI of 20 to 30, but the overlap between groups is large.",
+    "Sex (correlation 0.06) and region (correlation -0.01) show almost no linear relationship with charges, so they explain very little of why some people pay more. These are correlations, not proof that any factor causes higher charges."
+  ],
+  "charts": [
+    {
+      "title": "Age Category vs Premium Insurance Charge",
+      "filename": "charges_by_age.png"
+    },
+    {
+      "title": "BMI Category vs Premium Insurance Charge",
+      "filename": "charges_by_bmi.png"
+    }
+  ]
+}
